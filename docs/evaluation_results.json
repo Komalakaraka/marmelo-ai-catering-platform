@@ -1,0 +1,147 @@
+{
+  "scope": "Synthetic data; local retrieval smoke cases, not LLM answer quality or commercial performance.",
+  "forecast": {
+    "selected_model": "Gradient boosting",
+    "validation": {
+      "Ridge": {
+        "mae": 26.88,
+        "rmse": 30.0
+      },
+      "Random forest": {
+        "mae": 23.47,
+        "rmse": 26.69
+      },
+      "Gradient boosting": {
+        "mae": 22.51,
+        "rmse": 26.11
+      },
+      "Last week baseline": {
+        "mae": 23.58,
+        "rmse": 28.46
+      }
+    },
+    "test": {
+      "mae": 17.5,
+      "rmse": 26.92
+    },
+    "test_baseline": {
+      "mae": 16.92,
+      "rmse": 21.86
+    },
+    "test_rows": [
+      {
+        "week_start": "2025-10-06",
+        "actual": 330,
+        "predicted": 337.0
+      },
+      {
+        "week_start": "2025-10-13",
+        "actual": 342,
+        "predicted": 342.4
+      },
+      {
+        "week_start": "2025-10-20",
+        "actual": 345,
+        "predicted": 342.0
+      },
+      {
+        "week_start": "2025-10-27",
+        "actual": 363,
+        "predicted": 346.7
+      },
+      {
+        "week_start": "2025-11-03",
+        "actual": 396,
+        "predicted": 382.8
+      },
+      {
+        "week_start": "2025-11-10",
+        "actual": 390,
+        "predicted": 391.6
+      },
+      {
+        "week_start": "2025-11-17",
+        "actual": 397,
+        "predicted": 416.2
+      },
+      {
+        "week_start": "2025-11-24",
+        "actual": 393,
+        "predicted": 396.4
+      },
+      {
+        "week_start": "2025-12-01",
+        "actual": 394,
+        "predicted": 428.0
+      },
+      {
+        "week_start": "2025-12-08",
+        "actual": 429,
+        "predicted": 411.7
+      },
+      {
+        "week_start": "2025-12-15",
+        "actual": 449,
+        "predicted": 432.4
+      },
+      {
+        "week_start": "2025-12-22",
+        "actual": 495,
+        "predicted": 416.9
+      }
+    ],
+    "evaluation": "Rolling one-step with observed historical lags; future forecasts use recursive predictions. Synthetic data only."
+  },
+  "retrieval": {
+    "passed": 6,
+    "total": 6,
+    "cases": [
+      {
+        "question": "What information is needed for a quotation?",
+        "expected_source": "quotations.txt",
+        "retrieved_sources": [
+          "quotations.txt"
+        ],
+        "passed": true
+      },
+      {
+        "question": "Can I order vegan boxed meals?",
+        "expected_source": "menus.txt",
+        "retrieved_sources": [
+          "menus.txt"
+        ],
+        "passed": true
+      },
+      {
+        "question": "Do you handle film shoots?",
+        "expected_source": "services.txt",
+        "retrieved_sources": [
+          "services.txt"
+        ],
+        "passed": true
+      },
+      {
+        "question": "What are venue access restrictions for delivery?",
+        "expected_source": "delivery.txt",
+        "retrieved_sources": [
+          "delivery.txt"
+        ],
+        "passed": true
+      },
+      {
+        "question": "quantum entanglement astrophysics",
+        "expected_source": null,
+        "retrieved_sources": [],
+        "passed": true
+      },
+      {
+        "question": "Is it nut-free?",
+        "expected_source": "menus.txt",
+        "retrieved_sources": [
+          "menus.txt"
+        ],
+        "passed": true
+      }
+    ]
+  }
+}
